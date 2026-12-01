@@ -9,7 +9,7 @@ depends = ["lint:readmes", "lint:shell", "lint:nvim", "lint:yaml"]
 
 [tasks.test]
 description = "Run tests"
-depends = ["lint", "ci:mise:doctor"]
+depends = ["lint", "ci:mise:doctor", "ci:mise:audit"]
 
 [tasks."ci:mise:doctor"]
 description = "Check mise doctor for errors and warnings"
@@ -26,6 +26,10 @@ mise doctor --json 2>/dev/null | jq -e '
     end
 ' || { echo "mise doctor check failed" 1>&2; exit 1; }
 '''
+
+[tasks."ci:mise:audit"]
+description = "Fail on known vulnerabilities in mise-managed tools (needs mise >= 2026.11.12)"
+run = "mise audit"
 
 [tasks."lint:readmes"]
 description = "Lint markdown files with markdownlint"
