@@ -10,6 +10,14 @@ export DKO_SOURCE="${DKO_SOURCE} -> .zshrc {"
 # Add an XDG site-functions dir to store manually generated completions
 # E.g. the completion for ripgrep on mise tool postinstall
 fpath+=("${XDG_DATA_HOME}/zsh/site-functions")
+
+# mise is installed by https://mise.run, so generate its completion once.
+# Must exist before compinit. Needs the `usage` tool, so retried until it works.
+if (( $+commands[mise] )) && [[ ! -s "${XDG_DATA_HOME}/zsh/site-functions/_mise" ]]; then
+  mkdir -p -- "${XDG_DATA_HOME}/zsh/site-functions"
+  mise completion zsh >| "${XDG_DATA_HOME}/zsh/site-functions/_mise" 2>/dev/null ||
+    rm -f -- "${XDG_DATA_HOME}/zsh/site-functions/_mise"
+fi
 # export to global and dedupe entries (lowercase are arrays that shadow PATH,
 # FPATH, etc). You MUST do both upper and lower ones, or else they will be out
 # of sync.

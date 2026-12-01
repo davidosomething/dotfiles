@@ -11,6 +11,7 @@ GIT_COMMITTER_EMAIL = { required = true }
 [settings]
 gpg_verify = false
 experimental = false
+self_update.auto = true
 
 [settings.github]
 use_git_credentials = true
