@@ -49,8 +49,8 @@ See macOS specific notes in [mac/README.md](./mac/README.md)
    dependencies and env vars not defined.  
    - Define the env vars using a `zshrc` in `$LDOTDIR` or a local mise config or
      unversioned `~/.config/mise/conf.d/*.toml` file with `[env]` section.
-   - You should also generate SSH keys using `sshkeygen` if you do not already
-     have them.
+   - You should also generate SSH keys using `sshkeygen` (ECDSA P-384, since
+     GitHub offers no post-quantum auth keys) if you do not already have them.
 
 1. `mise trust && mise install` to install mise-managed tools.
 

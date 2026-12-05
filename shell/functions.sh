@@ -93,7 +93,7 @@ restart-compose-stacks() {
 
 # Copy ssh key to clipboard
 mykey() {
-  enc="${1:-id_ed25519}"
+  enc="${1:-id_ecdsa_github}"
   pubkey="${HOME}/.ssh/${enc}.pub"
   [ ! -f "${pubkey}" ] && {
     (echo >&2 "Could not find public key ${pubkey}")
@@ -120,7 +120,8 @@ publicip() {
     || dig +short @resolver2.opendns.com myip.opendns.com 2>/dev/null
 }
 
-# useful for finding things like INSECURE keys (only Ed25519 acceptable)
+# useful for finding things like INSECURE keys (Ed25519 and RSA < 3072 are no
+# longer recommended for GitHub — prefer ECDSA P-384)
 sshlistkeys() {
   for keyfile in ~/.ssh/id_*; do
     ssh-keygen -l -f "${keyfile}"
