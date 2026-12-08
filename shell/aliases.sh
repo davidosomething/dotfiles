@@ -165,9 +165,16 @@ alias be='bun exec'
 # ssh
 # ----------------------------------------------------------------------------
 
-# @see {@link https://blog.g3rt.nl/upgrade-your-ssh-keys.html}
+# GitHub has no post-quantum auth keys and still suggests Ed25519, which is
+# probably no longer a good idea — prefer ECDSA P-384 for GitHub keys.
 # Keep this up to date with latest security best practices
-alias sshkeygen='ssh-keygen -o -a 100 -t ed25519'
+# @see https://bauer.codes/post/2026/12/post-quantum-github-ssh/
+# For ~/.ssh/config, also consider:
+#   Host github.com
+#       KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+#       IdentityFile ~/.ssh/id_ecdsa_github
+#       IdentitiesOnly yes
+alias sshkeygen='ssh-keygen -t ecdsa -b 384 -a 100'
 
 # ----------------------------------------------------------------------------
 # sudo ops
