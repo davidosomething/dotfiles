@@ -1,12 +1,18 @@
 ---
 name: test
 
+concurrency:
+  cancel-in-progress: true
+  group: "${{ github.workflow }}-caller-${{ github.ref }}"
+  queue: single
+
 on:
   push:
     branches: [dev]
 
 jobs:
   test:
+    timeout-minutes: 10
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read

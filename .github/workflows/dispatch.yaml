@@ -9,6 +9,7 @@ on:
 
 jobs:
   dispatch:
+    timeout-minutes: 10
     permissions: {}
     runs-on: ubuntu-latest
     strategy:
