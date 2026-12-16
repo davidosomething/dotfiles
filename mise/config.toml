@@ -19,7 +19,6 @@ use_git_credentials = true
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
 act = "latest"
-actionlint = "latest"
 "aqua:Kampfkarren/selene" = "latest"
 bat = "latest"
 biome = "latest"
@@ -34,8 +33,7 @@ go = "1.27.5"
 "go:github.com/mattn/efm-langserver" = { version = "latest", depends = ["go"] }
 "go:golang.org/x/tools/gopls" = { version = "latest", depends = ["go"] }
 hadolint = "latest"
-"http:git-relevant" = { version = "0.0.0", url = "https://raw.githubusercontent.com/davidosomething/git-relevant/refs/heads/master/git-relevant" }
-"http:git-take" = { version = "0.0.0", url = "https://raw.githubusercontent.com/davidosomething/git-take/refs/heads/master/git-take" }
+jactionlint = "latest"
 jq = "latest"
 lua-language-server = "latest"
 marksman = "latest"
@@ -50,11 +48,10 @@ node = "latest"
 "npm:npmrc" = { version = "latest" }
 "npm:vscode-langservers-extracted" = { version = "latest" }
 "npm:yaml-language-server" = { version = "latest" }
-"pipx:basedpyright" = { version = "latest", depends = ["python"] }
-"pipx:isort" = { version = "latest", depends = ["python"] }
-"pipx:jedi-language-server" = { version = "latest", depends = ["python"] }
 prettier = { version = "latest" }
-python = "latest"
+"pypi:basedpyright" = { version = "latest" }
+"pypi:isort" = { version = "latest" }
+"pypi:jedi-language-server" = { version = "latest" }
 ripgrep = { version = "latest", postinstall = "[ -n \"${XDG_DATA_HOME}\" ] && mkdir -p ${XDG_DATA_HOME}/zsh/site-functions && rg --generate complete-zsh > ${XDG_DATA_HOME}/zsh/site-functions/_rg || true" }
 ruff = "latest"
 rust = "latest"
