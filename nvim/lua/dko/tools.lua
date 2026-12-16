@@ -2,6 +2,7 @@
 
 ---Abstract class for efm tools
 ---@class EfmToolConfig
+---@field lintSource? string -- source shown above float, e.g. 'efm', 'efmls', or any 'efm/<tool>'
 ---@field requireMarker? boolean
 ---@field rootMarkers? string[]
 
@@ -14,7 +15,6 @@
 ---Return type for a tool's efm function that is a linter
 ---@class EfmLinter: EfmToolConfig
 ---@field lintCommand string -- executable and args
----@field lintSource? 'efm' | 'efmls' -- displays above float
 ---@field lintStdIn? boolean
 ---@field prefix? string
 

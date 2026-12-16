@@ -19,7 +19,6 @@ use_git_credentials = true
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
 act = "latest"
-actionlint = "latest"
 "aqua:Kampfkarren/selene" = "latest"
 bat = "latest"
 biome = "latest"
@@ -34,6 +33,7 @@ go = "1.27.5"
 "go:github.com/mattn/efm-langserver" = { version = "latest", depends = ["go"] }
 "go:golang.org/x/tools/gopls" = { version = "latest", depends = ["go"] }
 hadolint = "latest"
+jactionlint = "latest"
 jq = "latest"
 lua-language-server = "latest"
 marksman = "latest"

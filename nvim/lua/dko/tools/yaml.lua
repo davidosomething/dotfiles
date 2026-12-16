@@ -11,11 +11,19 @@ tools.register({
 })
 
 tools.register({
-  name = "actionlint",
+  name = "jactionlint",
   fts = { "yaml.ghactions" },
   efm = function()
     ---@type EfmLinter
-    return require("efmls-configs.linters.actionlint")
+    return {
+      prefix = "jactionlint",
+      lintSource = "efm/jactionlint",
+      lintCommand = "jactionlint --format oneline --no-color --stdin-filename ${INPUT} -",
+      lintStdin = true,
+      lintFormats = { "%f:%l:%c: %m" },
+      requireMarker = true,
+      rootMarkers = { ".github/" },
+    }
   end,
 })
 -- ===========================================================================
@@ -24,6 +32,7 @@ tools.register({
   name = "yamlfmt",
   fts = { "yaml", "yaml.ghactions", "yaml.docker-compose" },
   efm = function()
+    ---@type EfmFormatter
     return {
       formatCanRange = false,
       formatCommand = "yamlfmt -",
@@ -44,6 +53,7 @@ tools.register({
   name = "yamllint",
   fts = { "yaml", "yaml.ghactions", "yaml.docker-compose" },
   efm = function()
+    ---@type EfmLinter
     return vim.tbl_extend("force", require("efmls-configs.linters.yamllint"), {
       lintAfterOpen = true,
       lintIgnoreExitCode = true,
