@@ -11,14 +11,14 @@ tools.register({
 })
 
 tools.register({
-  name = "jactionlint",
+  name = "arbitre",
   fts = { "yaml.ghactions" },
   efm = function()
     ---@type EfmLinter
     return {
-      prefix = "jactionlint",
-      lintSource = "efm/jactionlint",
-      lintCommand = "jactionlint --format oneline --no-color --stdin-filename ${INPUT} -",
+      prefix = "arbitre",
+      lintSource = "efm/arbitre",
+      lintCommand = "arbitre --format oneline --no-color --stdin-filename ${INPUT} -",
       lintStdin = true,
       lintFormats = { "%f:%l:%c: %m" },
       requireMarker = true,
