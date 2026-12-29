@@ -19,6 +19,7 @@ config.cursor_blink_rate = 400
 config.default_cursor_style = "BlinkingBlock"
 
 config.enable_scroll_bar = true
+config.min_scroll_bar_height = 2
 
 config.hide_tab_bar_if_only_one_tab = false
 
