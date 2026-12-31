@@ -6,7 +6,7 @@ local M = {}
 
 M.setup = function(config)
   -- May be overridden on gui-startup -- see ./wezterm.lua
-  config.font_size = 14.0
+  config.font_size = 13.0
 
   -- ===========================================================================
   -- Fonts
